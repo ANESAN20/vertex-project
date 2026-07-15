@@ -1,12 +1,39 @@
 services:
   mongodb:
     image: mongo:7
-    restart: always
-    container_name: vertex-project-mongodb
-    ports:
-      - "27017:27017"
+    container_name: vertex-mongodb
+    restart: unless-stopped
     volumes:
       - mongodb_data:/data/db
 
+  backend:
+    build:
+      context: ./backend
+    container_name: vertex-backend
+    restart: unless-stopped
+    environment:
+      PORT: 5000
+      NODE_ENV: production
+      MONGO_URI: mongodb://mongodb:27017/large_user_directory
+      JWT_SECRET: ${JWT_SECRET}
+      JWT_EXPIRES_IN: ${JWT_EXPIRES_IN:-7d}
+    volumes:
+      - backend_uploads:/app/uploads
+    depends_on:
+      - mongodb
+    expose:
+      - "5000"
+
+  frontend:
+    build:
+      context: ./frontend
+    container_name: vertex-frontend
+    restart: unless-stopped
+    ports:
+      - "${FRONTEND_PORT:-8080}:80"
+    depends_on:
+      - backend
+
 volumes:
   mongodb_data:
+  backend_uploads:
