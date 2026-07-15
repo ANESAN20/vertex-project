@@ -1,0 +1,30 @@
+{
+  "name": "backend",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+  "start": "node server.js",
+  "dev": "node server.js",
+  "prepare:images": "node scripts/prepareImagePool.js 1000",
+  "seed:1000": "node scripts/seedPeople.js 1000",
+  "seed:10000": "node scripts/seedPeople.js 10000",
+  "seed:100000": "node scripts/seedPeople.js 100000",
+  "seed:1m": "node scripts/seedPeople.js 1000000",
+  "seed:reset1000": "node scripts/seedPeople.js 1000 --reset",
+  "seed:reset1m": "node scripts/seedPeople.js 1000000 --reset"
+},
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "cors": "^2.8.6",
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1",
+    "jsonwebtoken": "^9.0.3",
+    "mongoose": "^9.7.3",
+    "multer": "^2.2.0",
+    "sharp": "^0.35.3"
+  }
+}
