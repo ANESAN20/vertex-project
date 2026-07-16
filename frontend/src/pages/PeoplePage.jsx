@@ -80,7 +80,7 @@ function PeoplePage() {
           limit: PEOPLE_LIMIT,
           cursor: reset ? null : nextCursor
         });
-        preloadPeopleImages(data.data, 8);
+        preloadPeopleImages(data.data, 12);
 
 
         if (reset) {
@@ -152,7 +152,7 @@ function PeoplePage() {
       },
       {
         root: null,
-        rootMargin: "800px",
+        rootMargin: "1200px",
         threshold: 0
       }
     );

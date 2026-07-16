@@ -18,7 +18,13 @@ app.use(cors());
 app.use(express.json());
 
 // Static uploads folder
-app.use("/uploads", express.static("uploads"));
+app.use(
+  "/uploads",
+  express.static("uploads", {
+    maxAge: "30d",
+    immutable: true
+  })
+);
 
 // Routes
 app.use("/api/auth", authRoutes);
