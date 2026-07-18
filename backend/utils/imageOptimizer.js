@@ -66,7 +66,7 @@ const optimizeImageToWebp = async ({
   await transformer
     .webp({
       quality,
-      effort: 4
+      effort: 2
     })
     .toFile(outputPath);
 
