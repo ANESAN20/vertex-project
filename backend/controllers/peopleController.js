@@ -51,7 +51,8 @@ const getPeople = async (req, res) => {
     const people = await Person.find(query)
       .sort({ _id: 1 })
       .limit(limit + 1)
-      .select("firstName lastName birthDate image imageUpdatedAt");
+      .select("firstName lastName birthDate image imageUpdatedAt")
+      .lean();
 
     const hasMore = people.length > limit;
     const data = hasMore ? people.slice(0, limit) : people;

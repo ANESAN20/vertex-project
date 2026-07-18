@@ -31,6 +31,8 @@ services:
     restart: unless-stopped
     ports:
       - "${FRONTEND_PORT:-8080}:80"
+    volumes:
+      - backend_uploads:/usr/share/nginx/uploads:ro
     depends_on:
       - backend
 
